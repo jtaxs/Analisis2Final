@@ -1,0 +1,171 @@
+SE TRABAJO EN ORACLE LINUX 8.8
+COMENZANDO INSTALACION DE ORACLE DATABASE
+yum install -y oracle-database-preinstall-19c
+
+COMPROBAR QUE EL USUARIO ORACLE SE HAYA CREADO
+cat /etc/passwd | grep oracle
+cat /etc/group | grep oinstall
+cat /etc/group | grep dba
+cat /etc/group | grep backupdba
+passwd oracle
+
+CREAR EL DIRECTORIO DONDE SE INSTALARA ORACLE DATABASE
+mkdir -p /u01/app/oracle/product/19.3/dbhome_1
+
+MOVERSE AL DIRECTORIO CREADO ANTERIORMENTE
+cd /u01/app/oracle/product/19.3/dbhome_1
+
+DESCOMPRIMIR ARCHIVO EN EL DIRECTORIO CREADO
+unzip /home/administrador/Descargas/LINUX.X64_193000_db_home.zip
+
+DARLE PERMISOS AL USUARIO ORACLE PARA ADMINISTRAR COMPLETAMENTE LA CARPETA DE INSTALACION
+chown -R oracle:oinstall /u01
+
+CONCEDER PERMISOS A LA CARPETA U01
+chmod -R 777 /u01
+
+VERIFICAR EL ESTADO DE LOS PERMISOS CON EL COMANDO
+ls -l /
+
+CERRAR SESION Y CONFIGURAR EL ARCHIVO .BASH_PROFILE
+nano .bash_profile
+ 
+AGREGAR LAS LINEAS SIGUIENTES
+ORACLE_BASE=/u01/app/oracle
+ORACLE_HOME=$ORACLE_BASE/product/19.3/dbhome_1
+ORACLE_SID=orcl
+
+PATH=$PATH:$HOME/.local/bin:$HOME/bin:$ORACLE_HOME/bin
+export PATH ORACLE_BASE ORACLE_HOME ORACLE_SID
+
+
+PARA MOSTRAR LAS VARIABLES QUE HEMOS DECLARADO
+. .bash_profile
+env | grep ORACLE
+
+
+LUEGO NOS MOVEMOS A LA CARPETA HOME
+cd $ORACLE_HOME
+
+INSTALAR UN PAQUETE NECESARIO
+yum install -y compat-libcap1
+
+
+
+BUSCAMOS EL ARCHIVO RUNiNSTALLER
+./runInstaller
+
+
+EN CASO DE ERROR NS080107 EJECUTAR
+echo 'CV_ASSUME_DISTID=OL8' >> $ORACLE_HOME/cv/admin/cvu_config
+
+export_CV_ASSUME_DISTID=OL8
+
+LUEGO VOLVER A EJECUTAR
+./runInstaller
+
+
+LUEGO EMPEZAR A UTILIZAR SQL DEVELOPER
+INSTALAR EL JDK
+dnf install -y java-17-openjdk
+
+VERIFICAR INSTALACION
+java -version
+
+PARA DEJAR COMO PREDETEMINA JAVA 17
+alternatives --config java
+
+APARECERA UN MENU DE LA SIGUIENTE MANERA
+There are 2 programs which provide 'java'.
+  Selection    Command
+-----------------------------------------------
+*+ 1           /usr/lib/jvm/java-1.8.0-openjdk/bin/java
+   2           /usr/lib/jvm/java-17-openjdk/bin/java
+
+SELECCIONAR PRESIONANDO LA TECLA DE LA OPCION 17.0... EN ESTE CASO ES EL 2
+
+LUEGO DESCARGAR EL SQL DEVELOPER EN EL SITIO OFICIAL 
+https://www.oracle.com/database/sqldeveloper/technologies/download/
+
+SE USARA UN RPM PARA EL USO EN LINUX
+
+Linux RPM	
+Download
+(482 MB)
+MD5: ff0be379914771fbf1e46030c0b8a308
+SHA1: 5179c748b062213ff6ca890b052fdf8c8514abae
+Installation Notes
+JDK 17 required
+
+Instalar SQL Developer
+Ejecuta el siguiente comando para instalar el paquete RPM que se descargo:
+en este caso se usa dnf para instalar y la ubicacion seguido del nombre del archivo
+
+dnf install -y /home/oracle/Descargas/sqldeveloper-24.3.1-347.1826.noarch.rpm
+
+
+Ejecutar SQL Developer
+sqldeveloper
+
+PARA INGRESAR A SQL Y CREACION DE USUARIOS EN UNA TERMINAL
+
+iniciar la base de datos desde la cuenta de Oracle
+su - oracle
+
+Iniciar la base de datos
+sqlplus / as sysdba
+
+LUEGO
+STARTUP;
+
+DEBE APARECER UN MENSAJE DE LA SIGUIENTE MANERA:
+
+SQL> STARTUP;
+ORACLE instance started.
+
+Total System Global Area 1459614512 bytes
+Fixed Size		    9134896 bytes
+Variable Size		  369098752 bytes
+Database Buffers	 1073741824 bytes
+Redo Buffers		    7639040 bytes
+Base de datos montada.
+Base de datos abierta.
+
+YA SE PUEDEN EJECUTAR LOS SIGUIENTES COMANDO PARA CREAR UN USUARIO Y OTORGARLE PERMISOS DE ADMINISTRADOR
+
+ALTER SESSION SET "_ORACLE_SCRIPT" = TRUE;
+CREATE USER NOMINA_GT IDENTIFIED BY 123456;
+GRANT DBA TO NOMINA_GT;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
